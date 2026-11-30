@@ -7,10 +7,8 @@ terraform {
     }
   }
   backend "s3" {
-    bucket         = "shopops-tfstate-oumnia"
     key            = "shopops/terraform.tfstate"
     region         = "us-east-1"
-    dynamodb_table = "shopops-tflock"
   }
 }
 
