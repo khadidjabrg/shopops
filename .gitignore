@@ -40,3 +40,7 @@ screenshots
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+*.tfstate*
+.terraform/
+*.tfvars
+.aws/
