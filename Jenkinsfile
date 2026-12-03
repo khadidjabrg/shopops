@@ -1,8 +1,10 @@
 pipeline {
   agent any
-  environment {
+    environment {
     AWS_REGION = 'us-east-1'
     CLUSTER    = 'eks-shopops'
+    TMPDIR     = '/var/lib/jenkins/tmp'
+    TRIVY_CACHE_DIR = '/var/lib/jenkins/trivy-cache'
   }
   stages {
     stage('Preparation') {
@@ -18,9 +20,12 @@ pipeline {
         sh 'docker build -t $ECR_REPO:$BUILD_NUMBER src/ui'
       }
     }
-    stage('Trivy Security Scan') {
+        stage('Trivy Security Scan') {
       steps {
-        sh 'trivy image --severity HIGH,CRITICAL --exit-code 0 $ECR_REPO:$BUILD_NUMBER'
+        sh '''
+          mkdir -p $TMPDIR $TRIVY_CACHE_DIR
+          trivy image --scanners vuln --severity HIGH,CRITICAL --exit-code 0 $ECR_REPO:$BUILD_NUMBER
+        '''
       }
     }
     stage('Push to Amazon ECR') {
