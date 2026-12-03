@@ -51,5 +51,8 @@ pipeline {
       sh 'docker image prune -f || true'
       deleteDir()
     }
+    always {
+      sh 'docker image prune -f || true'; 
+      cleanWs() }
   }
-}
+}// test webhook
