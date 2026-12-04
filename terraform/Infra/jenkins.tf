@@ -57,7 +57,7 @@ resource "aws_instance" "jenkins" {
   user_data = <<-EOF
     #!/bin/bash
     dnf update -y
-    dnf install -y docker git java-21-amazon-correttoho
+    dnf install -y docker git java-21-amazon-corretto
     systemctl enable --now docker
 
     # Jenkins

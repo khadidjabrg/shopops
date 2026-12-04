@@ -44,3 +44,5 @@ screenshots
 .terraform/
 *.tfvars
 .aws/
+
+lambda/handler.zip
