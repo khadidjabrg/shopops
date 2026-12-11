@@ -1,14 +1,9 @@
 data "aws_caller_identity" "me" {}
 
-resource "aws_s3_bucket" "incidents" {
-  bucket        = "shopops-incidents-${data.aws_caller_identity.me.account_id}"
-  force_destroy = true
-}
-
 data "archive_file" "lambda_zip" {
   type        = "zip"
-  source_file = "${path.module}/lambda/handler.py"
-  output_path = "${path.module}/lambda/handler.zip"
+  source_file = "${path.module}/../../lambda/handler.py"
+  output_path = "${path.module}/lambda.zip"
 }
 
 resource "aws_lambda_function" "incident" {
@@ -23,7 +18,7 @@ resource "aws_lambda_function" "incident" {
   environment {
     variables = {
       TABLE_NAME  = aws_dynamodb_table.incidents.name
-      BUCKET_NAME = aws_s3_bucket.incidents.bucket
+      BUCKET_NAME = "shopops-incidents-795128635328"
     }
   }
 }

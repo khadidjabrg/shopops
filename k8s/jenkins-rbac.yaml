@@ -18,7 +18,7 @@ metadata:
   namespace: retail
 subjects:
   - kind: User
-    name: system:node:ip-10-0-0-36.ec2.internal
+    name: system:node:ip-10-0-0-176.ec2.internal
     apiGroup: rbac.authorization.k8s.io
 roleRef:
   kind: Role
